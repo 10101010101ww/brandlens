@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BrandLens · 品牌数据分析引擎</title>
-  <meta name="description" content="BrandLens 把品牌 CSV / Excel 数据变成可追溯的中文分析报告与交互大屏。在线版在浏览器本地完成解析、统计、图表与报告导出，数据不上传。">
+  <meta name="description" content="BrandLens 把品牌 CSV / Excel 数据变成可追溯的中文分析报告与交互大屏。在线版在浏览器本地完成解析、统计、图表与报告导出；官网可直接下载 Windows 桌面版。">
   <meta name="theme-color" content="#0b1224">
   <meta property="og:title" content="BrandLens · 品牌数据分析引擎">
   <meta property="og:description" content="上传 CSV / Excel，自动读懂数据结构，生成可溯源的分析结论与报告。">
@@ -52,6 +52,7 @@
       <a href="#workbench">工作台</a>
       <a href="#analyzer">在线分析</a>
       <a href="#deliverables">交付物</a>
+      <a href="#download">下载</a>
     </nav>
     <div class="nav-actions">
       <a class="nav-github" href="https://github.com/10101010101ww/brandlens" target="_blank" rel="noopener">
@@ -80,7 +81,9 @@
           <a class="btn btn-primary btn-large" href="#analyzer">
             <svg><use href="#i-upload"/></svg>上传数据，立即分析
           </a>
-          <a class="btn btn-outline-light btn-large" href="#capabilities">了解产品能力</a>
+          <a class="btn btn-outline-light btn-large" href="https://github.com/10101010101ww/brandlens/releases/download/v1.0.0/BrandLens-Setup-1.0.0.exe">
+            <svg><use href="#i-download"/></svg>下载 Windows 桌面版
+          </a>
         </div>
         <ul class="hero-points">
           <li><svg><use href="#i-check"/></svg>浏览器本地计算</li>
@@ -400,7 +403,33 @@
     </div>
   </section>
 
-  <section class="section" id="engineering">
+  <section class="section section-download" id="download">
+    <div class="container download-wrap">
+      <div class="download-card reveal">
+        <div class="download-glow" aria-hidden="true"></div>
+        <div class="download-copy">
+          <span class="kicker light">DESKTOP APP</span>
+          <h2>把整套 Harness 工作台，<br>装进你的桌面。</h2>
+          <p>Windows 版内置本地分析引擎，不需要安装 Python。数据读取、分析计算、报告生成与交互大屏都在本机完成，启动后自动打开同一套对话式工作台。</p>
+          <div class="download-actions">
+            <a class="btn btn-primary btn-large" id="downloadBtn" href="https://github.com/10101010101ww/brandlens/releases/download/v1.0.0/BrandLens-Setup-1.0.0.exe">
+              <svg><use href="#i-download"/></svg>下载 Windows 安装包
+            </a>
+            <a class="btn btn-outline-light btn-large" href="https://github.com/10101010101ww/brandlens/releases/latest" target="_blank" rel="noopener">查看发布说明</a>
+          </div>
+          <p class="download-meta">Windows 10 / 11 x64 · v1.0.0 · 约 285 MB · 安装包未签名，首次运行可能需要在 SmartScreen 中选择「更多信息 → 仍要运行」。</p>
+        </div>
+        <div class="download-specs">
+          <div><span>01</span><b>桌面快捷方式</b><small>安装后生成「品牌数据分析」图标</small></div>
+          <div><span>02</span><b>本地引擎</b><small>内置后端，不依赖系统 Python</small></div>
+          <div><span>03</span><b>数据不出本机</b><small>任务、设置与报告均保存在本地</small></div>
+          <div><span>04</span><b>模型 Key 可选</b><small>不配置也能用固定分析流程</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="engineering">
     <div class="container">
       <div class="section-head reveal">
         <span class="kicker">UNDER THE HOOD</span>
@@ -450,7 +479,7 @@
       </div>
       <div class="cta-actions">
         <a class="btn btn-primary btn-large" href="#analyzer"><svg><use href="#i-upload"/></svg>开始在线分析</a>
-        <a class="btn btn-outline-light btn-large" href="https://github.com/10101010101ww/brandlens" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>在 GitHub 查看</a>
+        <a class="btn btn-outline-light btn-large" href="https://github.com/10101010101ww/brandlens/releases/download/v1.0.0/BrandLens-Setup-1.0.0.exe"><svg><use href="#i-download"/></svg>下载 Windows 桌面版</a>
       </div>
     </div>
   </section>
@@ -466,6 +495,7 @@
       <a href="#capabilities">能力</a>
       <a href="#analyzer">在线分析</a>
       <a href="#deliverables">交付物</a>
+      <a href="#download">下载桌面版</a>
       <a href="assets/vendor/XLSX-LICENSE.txt" target="_blank" rel="noopener">第三方许可</a>
     </div>
     <div class="footer-meta">
