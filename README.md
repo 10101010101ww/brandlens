@@ -2,7 +2,7 @@
 
 BrandLens 品牌数据分析引擎的产品官网，托管于 GitHub Pages：
 
-**https://jjchaoda.github.io/brandlens/**
+**https://10101010101ww.github.io/brandlens/**
 
 ## 功能
 
