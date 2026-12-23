@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BrandLens · 品牌数据分析引擎</title>
+  <meta name="description" content="BrandLens 把品牌 CSV / Excel 数据变成可追溯的中文分析报告与交互大屏。在线版在浏览器本地完成解析、统计、图表与报告导出，数据不上传。">
+  <meta name="theme-color" content="#0b1224">
+  <meta property="og:title" content="BrandLens · 品牌数据分析引擎">
+  <meta property="og:description" content="上传 CSV / Excel，自动读懂数据结构，生成可溯源的分析结论与报告。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jjchaoda.github.io/brandlens/">
+  <meta property="og:image" content="https://jjchaoda.github.io/brandlens/assets/img/workbench.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://jjchaoda.github.io/brandlens/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<svg class="icon-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-mark" viewBox="0 0 24 24"><rect x="4" y="13.6" width="3.8" height="6.4" rx="1.2"/><rect x="10.1" y="9.2" width="3.8" height="10.8" rx="1.2"/><rect x="16.2" y="4" width="3.8" height="16" rx="1.2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M8 8l4-4 4 4"/><path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M8 12h8M8 8.5h5M8 15.5h6"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3.5 8 4.5-8 4.5-8-4.5 8-4.5Z"/><path d="m4 12.5 8 4.5 8-4.5M4 16.5l8 4.5 8-4.5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19.5h16"/><path d="M7 16V9M12 16V5M17 16v-4"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M4 17.5 9 12l3.5 3.5L20 7"/><path d="M15 7h5v5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.4 2.9 8.3 7 9.7 4.1-1.4 7-5.3 7-9.7V6l-7-3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3.5h7l5 5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M13 3.5V9h5M8 13h7M8 16.5h5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5 13.7 9l5.5 1.7-5.5 1.7L12 18l-1.7-5.6L4.8 10.7 10.3 9 12 3.5Z"/><path d="M18.5 15.5 19.3 18l2.4.8-2.4.8-.8 2.4-.8-2.4-2.4-.8 2.4-.8.8-2.5Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h7l5 5V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z"/><path d="M13 3.5V9h5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v10M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 2.9-.39c.98 0 1.97.13 2.9.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3"/><path d="M19.5 4.5V9H15"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m8.5 8-4 4 4 4M15.5 8l4 4-4 4M13.5 5l-3 14"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></symbol>
+</svg>
+
+<header class="site-header" id="siteHeader">
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="BrandLens 首页">
+      <span class="brand-mark"><svg><use href="#i-mark"/></svg></span>
+      <span class="brand-text"><strong>BrandLens</strong><small>品牌数据分析引擎</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      <a href="#capabilities">产品能力</a>
+      <a href="#workflow">工作方式</a>
+      <a href="#workbench">工作台</a>
+      <a href="#analyzer">在线分析</a>
+      <a href="#deliverables">交付物</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-github" href="https://github.com/jjchaoda/brandlens" target="_blank" rel="noopener">
+        <svg><use href="#i-github"/></svg><span>GitHub</span>
+      </a>
+      <a class="btn btn-small btn-primary" href="#analyzer">立即分析</a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开导航" aria-expanded="false">
+        <svg class="menu-icon"><use href="#i-menu"/></svg>
+        <svg class="close-icon"><use href="#i-close"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span>LOCAL-FIRST ANALYTICS ENGINE</div>
+        <h1>把品牌数据，<br>变成<span class="grad">能拍板的报告</span>。</h1>
+        <p class="lead">上传 CSV / Excel，BrandLens 自动读懂数据结构、匹配分析方法，交付一份可溯源的中文报告。不写公式、不配环境，数据不离开你的浏览器。</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-large" href="#analyzer">
+            <svg><use href="#i-upload"/></svg>上传数据，立即分析
+          </a>
+          <a class="btn btn-outline-light btn-large" href="#capabilities">了解产品能力</a>
+        </div>
+        <ul class="hero-points">
+          <li><svg><use href="#i-check"/></svg>浏览器本地计算</li>
+          <li><svg><use href="#i-check"/></svg>每个数字可追溯</li>
+          <li><svg><use href="#i-check"/></svg>中文报告与图表</li>
+        </ul>
+      </div>
+      <div class="hero-visual">
+        <div class="window-frame">
+          <div class="window-bar">
+            <span class="win-dots"><i></i><i></i><i></i></span>
+            <span class="window-title">brandlens / workspace</span>
+            <span class="window-badge"><span class="pulse"></span>本地工作区</span>
+          </div>
+          <img src="assets/img/workbench.png" alt="BrandLens 对话式分析工作台界面" width="1410" height="805">
+        </div>
+        <div class="float-card float-card-a">
+          <span class="float-icon"><svg><use href="#i-doc"/></svg></span>
+          <span><b>15 项</b><small>一次分析交付物</small></span>
+        </div>
+        <div class="float-card float-card-b">
+          <span class="float-icon"><svg><use href="#i-shield"/></svg></span>
+          <span><b>0 字节</b><small>数据上传服务器</small></span>
+        </div>
+      </div>
+    </div>
+    <div class="container stats-strip">
+      <div class="stat"><b>8</b><span>大经营分析模块</span></div>
+      <div class="stat"><b>5</b><span>类自动识别数据形态</span></div>
+      <div class="stat"><b>6</b><span>项可复用方法技能</span></div>
+      <div class="stat"><b>106</b><span>项自动化测试</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="capabilities">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">CAPABILITIES</span>
+        <h2>不是一张图表，<br>而是一套完整的分析流程。</h2>
+        <p>从识别表头到交付报告，每个环节都由代码算清楚、写明白。缺数据时不硬凑，不确定时不假装确定。</p>
+      </div>
+      <div class="cap-grid">
+        <article class="cap-card reveal">
+          <span class="cap-icon blue"><svg><use href="#i-scan"/></svg></span>
+          <h3>结构识别</h3>
+          <p>自动判断宽面板、长序列、SKU 明细、问卷与文本数据，给每一列标注角色与口径。</p>
+        </article>
+        <article class="cap-card reveal">
+          <span class="cap-icon violet"><svg><use href="#i-layers"/></svg></span>
+          <h3>多源融合</h3>
+          <p>商品、销售、问卷、评论、财务与宏观数据统一登记、按优先级合并，不用手工对齐。</p>
+        </article>
+        <article class="cap-card reveal">
+          <span class="cap-icon teal"><svg><use href="#i-chart"/></svg></span>
+          <h3>经营诊断</h3>
+          <p>ABC / Pareto、类目结构、促销 ANOVA、K-Means 分群、Spearman 回归与 VIF 诊断。</p>
+        </article>
+        <article class="cap-card reveal">
+          <span class="cap-icon amber"><svg><use href="#i-trend"/></svg></span>
+          <h3>预测与预警</h3>
+          <p>ADF 检验与 AIC 网格定阶的 ARIMA 区间预测；剥离趋势与季节项后再做异常扫描。</p>
+        </article>
+        <article class="cap-card reveal">
+          <span class="cap-icon rose"><svg><use href="#i-spark"/></svg></span>
+          <h3>问卷与评论</h3>
+          <p>模型识别题型、程序执行检验并做 FDR 校正；评论逐条打标，占比与排名仍由代码计算。</p>
+        </article>
+        <article class="cap-card reveal">
+          <span class="cap-icon slate"><svg><use href="#i-doc"/></svg></span>
+          <h3>报告与留痕</h3>
+          <p>DOCX 报告书与交互大屏，完整写入数据来源、指标口径、方法局限与跳过原因。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="workflow">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">HOW IT WORKS</span>
+        <h2>从上传到交付，四步完成。</h2>
+        <p>你提供业务问题与数据，BrandLens 负责把口径、计算与表达组织成一份可复核的答案。</p>
+      </div>
+      <div class="flow-grid">
+        <article class="flow-step reveal">
+          <span class="flow-no">01</span>
+          <span class="flow-icon"><svg><use href="#i-upload"/></svg></span>
+          <h3>上传数据</h3>
+          <p>拖入 CSV 或 Excel，多 sheet 自动拆表，编码、分隔符与标题行自动处理。</p>
+        </article>
+        <article class="flow-step reveal">
+          <span class="flow-no">02</span>
+          <span class="flow-icon"><svg><use href="#i-scan"/></svg></span>
+          <h3>读懂结构</h3>
+          <p>识别列类型、时间列与数值指标，按数据结构判断该用哪套分析方法。</p>
+        </article>
+        <article class="flow-step reveal">
+          <span class="flow-no">03</span>
+          <span class="flow-icon"><svg><use href="#i-code"/></svg></span>
+          <h3>执行分析</h3>
+          <p>算子逐条执行，每条结论带置信度；不满足前提的模块跳过并写明原因。</p>
+        </article>
+        <article class="flow-step reveal">
+          <span class="flow-no">04</span>
+          <span class="flow-icon"><svg><use href="#i-doc"/></svg></span>
+          <h3>交付结果</h3>
+          <p>得到可下载的报告书与交互图表，关键数字能回到原始列与计算口径。</p>
+        </article>
+      </div>
+      <div class="boundary reveal">
+        <div class="boundary-title"><svg><use href="#i-shield"/></svg>三条不可越过的边界</div>
+        <div class="boundary-items">
+          <span><b>模型不碰数字</b>模型只负责判断与表达，统计结果由代码计算。</span>
+          <span><b>缺失不补 0</b>没有的列保持缺失，相关分析跳过并登记缺口。</span>
+          <span><b>跳过必须说明</b>不满足前提的结论不出现，原因写入交付物。</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="workbench">
+    <div class="container split">
+      <div class="split-copy reveal">
+        <span class="kicker">THE WORKBENCH</span>
+        <h2>在对话里完成一次<br>可复核的分析。</h2>
+        <p class="split-lead">左侧是数据与上下文，中间是分析对话，右侧是交付物与结论。每一次运行都有独立目录、进度、日志和产物，刷新页面也能接着看。</p>
+        <ul class="check-list">
+          <li><span><svg><use href="#i-check"/></svg></span><div><b>多会话历史</b><small>按数据文件与主题自动命名，最近 24 个会话保存在本地。</small></div></li>
+          <li><span><svg><use href="#i-check"/></svg></span><div><b>过程透明</b><small>识别 → 路由 → 执行 → 出图，步骤与耗时实时可见。</small></div></li>
+          <li><span><svg><use href="#i-check"/></svg></span><div><b>产物可下载</b><small>报告书、交互图表、图表原图与 AI 分析脚本全部可单独下载。</small></div></li>
+          <li><span><svg><use href="#i-check"/></svg></span><div><b>失败有原因</b><small>数据缺失、模型未配置或字段不符时，明确说明卡在哪一步。</small></div></li>
+        </ul>
+      </div>
+      <div class="split-visual reveal">
+        <div class="window-frame small">
+          <div class="window-bar">
+            <span class="win-dots"><i></i><i></i><i></i></span>
+            <span class="window-title">brandlens / run</span>
+            <span class="window-badge">15 项交付物</span>
+          </div>
+          <img src="assets/img/run.png" alt="BrandLens 分析运行完成界面" width="1410" height="805" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-analyzer" id="analyzer">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">LIVE ANALYZER</span>
+        <h2>拖入一份表，<br class="mobile-only">立刻看到结论。</h2>
+        <p>无需注册、无需上传。解析、统计、图表与报告导出全部在你的浏览器里完成。支持 CSV、XLSX 与 XLS。</p>
+      </div>
+
+      <div class="analyzer-shell reveal" id="analyzerShell">
+        <div class="analyzer-topbar">
+          <div class="analyzer-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="analyzer-file" id="fileMeta">
+            <svg><use href="#i-file"/></svg><span>等待数据文件</span>
+          </div>
+          <span class="analyzer-local"><svg><use href="#i-lock"/></svg>仅在本机解析</span>
+          <button class="mini-btn no-export" id="resetBtn" hidden>换一份数据</button>
+        </div>
+
+        <div class="dropzone" id="dropzone">
+          <span class="drop-icon"><svg><use href="#i-upload"/></svg></span>
+          <h3>把 CSV / Excel 拖到这里</h3>
+          <p>或点击选择文件 · 单文件最大 20MB · 数据不会离开你的浏览器</p>
+          <button class="btn btn-primary" id="pickBtn" type="button">选择数据文件</button>
+          <input id="fileInput" type="file" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" hidden>
+          <div class="drop-hints"><span>商品明细</span><span>销售序列</span><span>问卷</span><span>财务面板</span><span>任意业务表</span></div>
+        </div>
+
+        <div class="analyzer-error" id="analyzerError" hidden></div>
+
+        <div class="analyzer-body" id="analyzerBody" hidden>
+          <div class="dataset-tabs" id="datasetTabs" hidden></div>
+
+          <div class="control-bar no-export">
+            <label class="control">
+              <span>品牌 / 项目名</span>
+              <input id="brandInput" type="text" maxlength="30" value="未命名项目" autocomplete="off">
+            </label>
+            <label class="control">
+              <span>分析指标</span>
+              <select id="metricSelect"></select>
+            </label>
+            <label class="control">
+              <span>分组维度</span>
+              <select id="dimSelect"></select>
+            </label>
+            <label class="control">
+              <span>时间字段</span>
+              <select id="timeSelect"></select>
+            </label>
+          </div>
+
+          <div id="reportArea">
+            <div class="kpi-grid" id="kpiGrid"></div>
+            <div class="chart-layout">
+              <article class="chart-card wide">
+                <div class="chart-head">
+                  <div><h3>分组贡献</h3><p id="barSub">按所选维度汇总</p></div>
+                  <span class="chart-tag" id="barTag">—</span>
+                </div>
+                <div class="chart" id="barChart"></div>
+              </article>
+              <article class="chart-card">
+                <div class="chart-head">
+                  <div><h3>时间趋势</h3><p id="trendSub">按时间字段汇总</p></div>
+                  <span class="chart-tag" id="trendTag">—</span>
+                </div>
+                <div class="chart" id="trendChart"></div>
+              </article>
+              <article class="chart-card">
+                <div class="chart-head">
+                  <div><h3>数值分布</h3><p id="histSub">指标字段的分布</p></div>
+                  <span class="chart-tag" id="histTag">—</span>
+                </div>
+                <div class="chart" id="histChart"></div>
+              </article>
+            </div>
+
+            <div class="findings-card">
+              <div class="findings-head">
+                <div><span class="kicker">FINDINGS</span><h3>自动发现</h3></div>
+                <span class="findings-count" id="findingsCount">0 条</span>
+              </div>
+              <ul class="finding-list" id="findingsList"></ul>
+            </div>
+
+            <details class="profile-card">
+              <summary>
+                <span><svg><use href="#i-scan"/></svg>数据画像与口径</span>
+                <small id="profileSummary">—</small>
+              </summary>
+              <div class="profile-table-wrap" id="profileTable"></div>
+            </details>
+          </div>
+
+          <div class="analyzer-actions no-export">
+            <button class="btn btn-primary" id="exportBtn" type="button">
+              <svg><use href="#i-download"/></svg>导出分析简报 (HTML)
+            </button>
+            <span class="analyzer-note">导出的简报可直接离线打开，或打印为 PDF。</span>
+          </div>
+        </div>
+      </div>
+      <p class="analyzer-footnote reveal">在线分析器提供浏览器端的探索性分析，适合快速查看结构与趋势。完整的离线引擎还提供 8 大经营模块、问卷统计、AI 自适应分析与 DOCX 报告书。</p>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="deliverables">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">DELIVERABLES</span>
+        <h2>一份结论，两种交付。</h2>
+        <p>给会议一份能转发的报告，给分析一份能缩放的图表。两者来自同一套计算结果。</p>
+      </div>
+      <div class="deliver-grid">
+        <article class="deliver-card reveal">
+          <div class="deliver-copy">
+            <span class="deliver-tag"><svg><use href="#i-doc"/></svg>DOCX 报告书</span>
+            <h3>结构完整，口径写清楚</h3>
+            <p>从摘要到结论、从数据来源到局限性声明，一份报告就是一条完整的证据链。</p>
+            <ul class="mini-list">
+              <li>数据来源与指标口径</li>
+              <li>核心结论、置信度与局限</li>
+              <li>模型不可用时的回退说明</li>
+            </ul>
+          </div>
+          <div class="paper-preview" aria-hidden="true">
+            <div class="paper-head">
+              <span>品牌消费洞察报告</span><small>数据来源 · 方法与口径 · 结论</small>
+            </div>
+            <div class="paper-chips"><span>销售趋势</span><span>类目结构</span><span>异常提示</span></div>
+            <div class="paper-charts">
+              <img src="assets/img/forecast.png" alt="" loading="lazy">
+              <img src="assets/img/category-pie.png" alt="" loading="lazy">
+            </div>
+            <div class="paper-lines"><i style="width:92%"></i><i style="width:78%"></i><i style="width:86%"></i><i style="width:54%"></i></div>
+          </div>
+        </article>
+
+        <article class="deliver-card dark reveal">
+          <div class="deliver-copy">
+            <span class="deliver-tag"><svg><use href="#i-chart"/></svg>交互式大屏</span>
+            <h3>单文件，打开就能演示</h3>
+            <p>图表可缩放、可悬停查看数值，全部数据嵌入同一个 HTML 文件，不依赖后端服务。</p>
+            <ul class="mini-list">
+              <li>适用于会议投屏与汇报</li>
+              <li>图表与指标联动查看</li>
+              <li>可随报告一起归档</li>
+            </ul>
+          </div>
+          <div class="dashboard-preview" aria-hidden="true">
+            <div class="dash-top"><span></span><span></span><span></span></div>
+            <div class="dash-kpis">
+              <div><small>核心指标</small><b>增长 12.4%</b></div>
+              <div><small>结构占比</small><b>Top 3 · 82%</b></div>
+              <div><small>异常期</small><b>2 个</b></div>
+            </div>
+            <div class="dash-chart">
+              <svg viewBox="0 0 420 170" preserveAspectRatio="none">
+                <defs><linearGradient id="dashFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d8bff" stop-opacity=".45"/><stop offset="1" stop-color="#6d8bff" stop-opacity="0"/></linearGradient></defs>
+                <path d="M0 140 C40 130 55 100 95 108 S150 92 190 100 S245 62 290 70 S350 30 420 42 L420 170 L0 170 Z" fill="url(#dashFill)"/>
+                <path d="M0 140 C40 130 55 100 95 108 S150 92 190 100 S245 62 290 70 S350 30 420 42" fill="none" stroke="#8ea4ff" stroke-width="3"/>
+                <circle cx="190" cy="100" r="5" fill="#fff"/><circle cx="290" cy="70" r="5" fill="#fff"/><circle cx="420" cy="42" r="5" fill="#fff"/>
+              </svg>
+            </div>
+            <div class="dash-bars">
+              <i style="height:38%"></i><i style="height:55%"></i><i style="height:72%"></i><i style="height:48%"></i><i style="height:88%"></i><i style="height:64%"></i><i style="height:95%"></i>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="engineering">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="kicker">UNDER THE HOOD</span>
+        <h2>工程化，而非一次性脚本。</h2>
+        <p>从数据隔离、测试到桌面与容器交付，项目按可长期维护的方式搭建。</p>
+      </div>
+      <div class="eng-grid">
+        <article class="eng-card reveal">
+          <span class="eng-icon"><svg><use href="#i-check"/></svg></span>
+          <h3>106 项自动化测试</h3>
+          <p>覆盖数据层、路由、算子正确性、AI 引擎、任务隔离、部署配置与产品界面。</p>
+        </article>
+        <article class="eng-card reveal">
+          <span class="eng-icon"><svg><use href="#i-shield"/></svg></span>
+          <h3>数据隔离</h3>
+          <p>每个任务独立目录；内置样例不会混入用户分析，用户传了什么就只分析什么。</p>
+        </article>
+        <article class="eng-card reveal">
+          <span class="eng-icon"><svg><use href="#i-spark"/></svg></span>
+          <h3>AI 只用在该用的地方</h3>
+          <p>模型可以制定计划、编写脚本和润色叙述，但不直接给出数字；失败回退并写明原因。</p>
+        </article>
+        <article class="eng-card reveal">
+          <span class="eng-icon"><svg><use href="#i-layers"/></svg></span>
+          <h3>本地与容器双形态</h3>
+          <p>提供 Windows 桌面应用、Docker 镜像与 Render 蓝图，数据与设置可持久化。</p>
+        </article>
+      </div>
+      <div class="open-source-note reveal">
+        <span class="open-source-icon"><svg><use href="#i-code"/></svg></span>
+        <div>
+          <h3>建立在公开的方法与工具之上</h3>
+          <p>方法技能改编自 Anthropic（Apache-2.0）与 K-Dense（MIT）的公开 Agent Skills；官网表格解析使用 SheetJS（Apache-2.0）。许可证与来源说明随仓库一并保留。</p>
+        </div>
+        <a href="https://github.com/jjchaoda/brandlens" target="_blank" rel="noopener">查看源码<svg><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="cta-glow" aria-hidden="true"></div>
+    <div class="container cta-inner reveal">
+      <div>
+        <span class="kicker light">READY WHEN YOU ARE</span>
+        <h2>准备好让数据开口说话了吗？</h2>
+        <p>把你的第一份 CSV / Excel 拖进在线分析器，几十秒后带着结论回来。</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary btn-large" href="#analyzer"><svg><use href="#i-upload"/></svg>开始在线分析</a>
+        <a class="btn btn-outline-light btn-large" href="https://github.com/jjchaoda/brandlens" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>在 GitHub 查看</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="brand-mark small"><svg><use href="#i-mark"/></svg></span>
+      <div><strong>BrandLens</strong><span>把品牌数据变成能拍板的报告。</span></div>
+    </div>
+    <div class="footer-links">
+      <a href="#capabilities">能力</a>
+      <a href="#analyzer">在线分析</a>
+      <a href="#deliverables">交付物</a>
+      <a href="assets/vendor/XLSX-LICENSE.txt" target="_blank" rel="noopener">第三方许可</a>
+    </div>
+    <div class="footer-meta">
+      <span>© 2026 BrandLens</span>
+      <span>在线分析在浏览器本地运行，不上传你的数据。</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/vendor/xlsx.full.min.js" defer></script>
+<script src="assets/analyzer.js" defer></script>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
